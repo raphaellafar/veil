@@ -44,6 +44,8 @@ export function chain(rpc) {
     if (!amount) throw Error("Zero amount");
     const [bnb, w] = await balances(from);
     if (send && amount > w) throw Error("Insufficient WBNB");
+    if (bnb <= (send ? 0n : amount))
+      throw Error("Insufficient tBNB for amount and gas");
     const value = send ? 0n : amount,
       data = send
         ? abi.encodeFunctionData("transfer", [to, amount])

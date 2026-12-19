@@ -1,0 +1,22 @@
+153.9.0
+Duration 58s
+tcpdump: listening on eth0, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+840 packets captured
+1895 packets received by filter
+0 packets dropped by kernel
+Firefox resolver
+content-signature-2.cdn.mozilla.net
+firefox-settings-attachments.cdn.mozilla.net
+firefox.settings.services.mozilla.com
+localhost
+DNS questions, TLS SNI, TCP SYN and UDP targets
+Running as user "root" and group "root". This could be dangerous.
+||151.101.129.91||443|
+||151.101.65.91||443|
+||34.149.226.178||443|
+|content-signature-2.cdn.mozilla.net|34.149.226.178||443|
+|firefox-settings-attachments.cdn.mozilla.net|151.101.129.91||443|
+|firefox.settings.services.mozilla.com|151.101.65.91||443|
+content-signature-2.cdn.mozilla.net||1.1.1.1|||53
+firefox-settings-attachments.cdn.mozilla.net||1.1.1.1|||53
+firefox.settings.services.mozilla.com||1.1.1.1|||53

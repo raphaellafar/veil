@@ -10,9 +10,15 @@ export function transport(report) {
   let state = "Blocked",
     id = 0,
     stopped = false;
+  const controller = new AbortController();
+  window.addEventListener("veil-gateway-closed", () => {
+    if (state === "Ready") block();
+  });
   function block() {
+    if (stopped) return;
     stopped = true;
     state = "Blocked";
+    controller.abort(Error("Blocked"));
     report("Tunnel", state, 0);
     disconnectMixTunnel().catch(() => {});
   }
@@ -58,6 +64,7 @@ export function transport(report) {
       await check();
       const n = ++id;
       const response = await mixFetch(endpoint, {
+        signal: controller.signal,
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ jsonrpc: "2.0", id: n, method, params }),
@@ -73,7 +80,7 @@ export function transport(report) {
   function ip() {
     return timed("Exit IP", async () => {
       await check();
-      const r = await mixFetch(echo);
+      const r = await mixFetch(echo, { signal: controller.signal });
       const { ip } = await r.json();
       if (!/^[a-f0-9.:]+$/i.test(ip)) throw Error("Echo failed");
       return ip;

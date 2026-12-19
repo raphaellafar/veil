@@ -1,0 +1,38 @@
+153.9.0
+CSP blocked
+echo OK
+CUT
+Gateway port 9001 cut at 27s
+first refresh Blocked Blocked
+PASS stale balance Blocked attempts · 2
+Duration 35s
+tcpdump: listening on eth0, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+3877 packets captured
+7793 packets received by filter
+0 packets dropped by kernel
+Firefox resolver
+content-signature-2.cdn.mozilla.net
+firefox-settings-attachments.cdn.mozilla.net
+firefox.settings.services.mozilla.com
+gw-nl-01.nym.aethergate.org
+localhost
+validator.nymtech.net
+DNS questions, TLS SNI, TCP SYN and UDP targets
+Running as user "root" and group "root". This could be dangerous.
+||151.101.193.91||443|
+||151.101.65.91||443|
+||152.53.105.109||9001|
+||34.149.226.178||443|
+||92.39.63.14||443|
+|content-signature-2.cdn.mozilla.net|34.149.226.178||443|
+|firefox-settings-attachments.cdn.mozilla.net|151.101.193.91||443|
+|firefox.settings.services.mozilla.com|151.101.65.91||443|
+|gw-nl-01.nym.aethergate.org|152.53.105.109||9001|
+|validator.nymtech.net|92.39.63.14||443|
+_9001._https.gw-nl-01.nym.aethergate.org||1.1.1.1|||53
+content-signature-2.cdn.mozilla.net||1.1.1.1|||53
+firefox-settings-attachments.cdn.mozilla.net||1.1.1.1|||53
+firefox.settings.services.mozilla.com||1.1.1.1|||53
+gw-nl-01.nym.aethergate.org||1.1.1.1|||53
+validator.nymtech.net||1.1.1.1|||53
+{"jsonrpc":"2.0","result":"0x61","id":1}

@@ -24,7 +24,15 @@ await build({
                   Buffer.from(data, "base64").toString() +
                   '\n}).catch(()=>audit.postMessage("Topology failed"))',
               );
-              return 'function WorkerFactory(){return new Worker("worker.js")}';
+              return `function WorkerFactory(){
+                const worker = new Worker("worker.js");
+                worker.addEventListener("message", event => {
+                  if(event.data?.kind !== "VeilGatewayClosed") return;
+                  event.stopImmediatePropagation();
+                  window.dispatchEvent(new Event("veil-gateway-closed"));
+                });
+                return worker;
+              }`;
             },
           );
           if (!contents.includes('new Worker("worker.js")'))

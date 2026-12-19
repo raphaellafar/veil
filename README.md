@@ -2,12 +2,14 @@
 
 | Jury criterion | Evidence |
 |---|---|
-| Routing coverage 30% | [Transport](src/transport.js), [gateway check](src/guard.js), [Firefox trace](evidence/trace.txt) |
+| Routing coverage 30% | [Transport](src/transport.js), [gateway check](src/guard.js), [packet audit](evidence/network-audit.txt), [baseline](evidence/network-baseline.txt) |
 | Report 25% | [IP, CSP and latency](ROUTING_REPORT.md), [samples](evidence/times.txt) |
-| BSC workflow 25% | [Signing and recovery tests](tests/chain.test.js). Live transaction hashes outstanding |
+| BSC workflow 25% | [Signing and recovery tests](tests/chain.test.js). [Live testnet receipts](evidence/testnet-2026-12-19.md) |
 | BNB technology 20% | [Chain 97, native transfer, deposit, BEP-20 Transfer validation](src/chain.js) |
 
 WBNB [0xae13d989dac2f0debff460ac112a837c89baa7cd](https://testnet.bscscan.com/address/0xae13d989dac2f0debff460ac112a837c89baa7cd). External pages use your ordinary connection. Never use real funds or an existing recovery phrase.
+
+Confirmed through Nym on 19 December 2026 — [tBNB](https://testnet.bscscan.com/tx/0x4cfae61d4417c803c23f842fbc1f62f716a3d5909670a8da381e70ad81770edc) · [Wrap](https://testnet.bscscan.com/tx/0x25a6972245cee67249953a89e0e9daa995236ab8583e5253590cb68a2dae29bd) · [WBNB](https://testnet.bscscan.com/tx/0x3818befd94f2e22f40be87f0da0d6d73dc9d7b311d7eb0b1d6910940604238bc)
 
 ## Reproduce
 
@@ -18,4 +20,4 @@ WBNB [0xae13d989dac2f0debff460ac112a837c89baa7cd](https://testnet.bscscan.com/ad
 5. If the result is unknown, use Check receipt or reload, unlock and reconnect. Never resend blindly. An indefinitely missing receipt blocks further sends. Disconnect → Refresh balances should increment the blocked count without changing the timestamp. Reload and reconnect.
 6. See [measurements](ROUTING_REPORT.md). Run `npm run site` to assemble the static download page in site/. Only publish after the release checks in [the brief](docs/BNB-Privacy-Hackathon-Nym-Firefox.md). [Deferred work](docs/PO_HAKATONIE.md).
 
-No mainnet, audit or production guarantees. Demo transfers, independent replay, final traffic review, publication, video and X post remain open.
+No mainnet, audit or production guarantees. Independent replay, final traffic review, publication, video and X post remain open.

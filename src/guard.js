@@ -13,6 +13,9 @@ self.WebSocket = class extends WebSocket {
     if (!gateways.has(new URL(url).href)) throw Error("Unlisted gateway");
     audit.postMessage(url);
     super(url, ...args);
+    this.addEventListener("close", () =>
+      self.postMessage({ kind: "VeilGatewayClosed" }),
+    );
   }
 };
 async function start() {

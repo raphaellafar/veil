@@ -10,7 +10,7 @@
 | SDK session | Direct WSS to a listed host and TLS port | nym-exit.ro-2.silentriver.foo:9001 in benchmark. Separate resolver run used nym-exit.ua20.bhsysmx.st:9001. Guard checks worker sockets. CSP allows WSS generally |
 | Exit IP button | HTTPS api.ipify.org?format=json via mixFetch | Compared in memory against Python HTTPS on the same host. Different IPs in both runs. No addresses exported |
 | Network, balances, simulation | HTTPS bsc-testnet-rpc.publicnode.com via mixFetch POST | eth_chainId, eth_getBalance, eth_call (balanceOf, decimals), eth_estimateGas. Probe used balanceOf and deposit gas. Wallet smoke test refreshed both balances |
-| Prepare, publish, check | Same adapter and RPC | eth_gasPrice, eth_getTransactionCount, eth_sendRawTransaction, eth_getTransactionReceipt. Code and simulated tests only. One delayed receipt check then manual or pending recovery. No automatic rebroadcast |
+| Prepare, publish, check | Same adapter and RPC | eth_gasPrice, eth_getTransactionCount, eth_sendRawTransaction, eth_getTransactionReceipt. Exercised in [three live transactions](evidence/testnet-2026-12-19.md). The live run did not include a separate packet capture. One delayed receipt check then manual or pending recovery. No automatic rebroadcast |
 | Local state | No external service | Four-second SDK state check, local vault and pending metadata. No prices, analytics or remote assets |
 
 The RPC sees parameters and can correlate requests. The gateway sees the client. On-chain transfers are public. The echo check only verifies that request.
@@ -43,3 +43,23 @@ On Ubuntu with Snap Firefox and /snap/bin/geckodriver, use an isolated Python en
     npm run build
 
 Compare identical cases in tests/cases.json. Verify 20 pairs per method and reload-done. Runs stop on tunnel failure, so preserve partial logs. A Snap permission error during driver shutdown occurred after results were printed. Check for remaining driver processes.
+
+## External gateway failure and packet capture · 19 December 2026
+
+Firefox ESR 153.9.0, Debian Bookworm, geckodriver 0.36.0, isolated Docker network namespaces. The [clean profile](evidence/network-baseline.txt) ran for 58 s (840 outbound packets). The [wallet profile](evidence/network-audit.txt) ran for 35 s (3877 outbound packets). Both reported zero kernel drops. Compare destinations, not packet rates. Test input ZIP SHA-256 was 0d0412b8f792bbd35c64979a4ebd2e09d28093e0f664f202b4803dc64efd46eb. The harness appended a disposable UI scenario to app.js in memory.
+
+- Both profiles contacted Firefox remote settings, attachments and content signature services. CDN addresses varied. Firefox resolver logs, plaintext DNS questions (TRR disabled), TLS SNI and TCP destinations agreed. Localhost is local automation.
+- Only two additional remote names appeared with Veil. Topology used validator.nymtech.net at 92.39.63.14:443. WSS used gw-nl-01.nym.aethergate.org at 152.53.105.109:9001. The _9001._https DNS question refers to that same gateway. No local DNS or direct socket to PublicNode or ipify was observed. A native RPC fetch produced a CSP violation.
+- After echo and balance reads, at 27 s the container firewall rejected TCP 9001 and ss destroyed the established connection. Both refresh attempts were blocked and the displayed balance timestamp stayed unchanged. The first attempt was about seven seconds after the cut. After capture stopped, a separate curl request in that namespace returned chain 97 while the firewall rule remained active.
+- [Before the fix](evidence/network-before.txt), the first refresh waited for a 90 s timeout. The worker now reports socket closure to its own wallet tab, which blocks and aborts waiting requests. A previously broadcast transaction can still settle.
+- Scope covers startup, echo, balances and an external disconnect on ESR. The previous live transfers and stable Snap run were separate. These observations cannot establish the contents of encrypted streams or rule out every possible leak. The test only handles gateways on port 9001 and fails if none is connected. Earlier Snap-only host discrepancies were absent here and remain unattributed.
+
+### Reproduce from repository root on Linux x86-64
+
+    npm ci && npm run build
+    docker build -t veil-audit tests/network
+    bash tests/network/audit.sh baseline 55 > baseline.txt
+    bash tests/network/audit.sh audit > audit.txt
+    python3 tests/network/check.py baseline.txt audit.txt
+
+Use an isolated Docker bridge, never host networking. NET_ADMIN is scoped to the disposable container. Only the test scripts and ZIP are mounted read-only. The runner captures outgoing eth0 traffic and deletes the raw PCAP with the container. Public summaries replace tabs with pipes. Field order is DNS question, TLS SNI, IPv4, IPv6, TCP port, UDP port. Review any unmatched destinations manually. A clean comparison does not authenticate a gateway independently of Nym topology.

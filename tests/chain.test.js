@@ -77,3 +77,13 @@ test("wrong chain, address, amount and insufficient funds", async () => {
       chain(mock).prepare(w.address, "tBNB", address, value),
     );
 });
+
+test("empty account stops before gas estimation", async () => {
+  const calls = [];
+  const api = chain(async (method, args) => {
+    calls.push(method);
+    return method === "eth_getBalance" ? "0x0" : mock(method, args);
+  });
+  await assert.rejects(api.prepare(w.address, "tBNB", to, "0.0001"), /Insufficient tBNB/);
+  assert.ok(!calls.includes("eth_estimateGas"));
+});
