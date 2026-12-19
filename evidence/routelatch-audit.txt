@@ -1,0 +1,37 @@
+153.9.0
+CSP blocked
+echo OK
+CUT
+Gateway port 9001 cut at 26s
+first refresh Blocked Blocked
+PASS stale balance Blocked calls · 2
+Duration 33s
+tcpdump: listening on eth0, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+3687 packets captured
+7488 packets received by filter
+0 packets dropped by kernel
+Firefox resolver
+content-signature-2.cdn.mozilla.net
+firefox-settings-attachments.cdn.mozilla.net
+firefox.settings.services.mozilla.com
+localhost
+silentrelay11.testnet25.capetown
+validator.nymtech.net
+DNS questions, TLS SNI, TCP SYN and UDP targets
+||128.127.180.158||9001|
+||151.101.1.91||443|
+||151.101.65.91||443|
+||34.149.226.178||443|
+||92.39.63.14||443|
+|content-signature-2.cdn.mozilla.net|34.149.226.178||443|
+|firefox-settings-attachments.cdn.mozilla.net|151.101.1.91||443|
+|firefox.settings.services.mozilla.com|151.101.65.91||443|
+|silentrelay11.testnet25.capetown|128.127.180.158||9001|
+|validator.nymtech.net|92.39.63.14||443|
+_9001._https.silentrelay11.testnet25.capetown||1.1.1.1|||53
+content-signature-2.cdn.mozilla.net||1.1.1.1|||53
+firefox-settings-attachments.cdn.mozilla.net||1.1.1.1|||53
+firefox.settings.services.mozilla.com||1.1.1.1|||53
+silentrelay11.testnet25.capetown||1.1.1.1|||53
+validator.nymtech.net||1.1.1.1|||53
+{"jsonrpc":"2.0","result":"0x61","id":1}

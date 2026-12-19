@@ -14,7 +14,7 @@ self.WebSocket = class extends WebSocket {
     audit.postMessage(url);
     super(url, ...args);
     this.addEventListener("close", () =>
-      self.postMessage({ kind: "VeilGatewayClosed" }),
+      self.postMessage({ kind: "RouteLatchGatewayClosed" }),
     );
   }
 };

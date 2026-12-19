@@ -27,9 +27,9 @@ await build({
               return `function WorkerFactory(){
                 const worker = new Worker("worker.js");
                 worker.addEventListener("message", event => {
-                  if(event.data?.kind !== "VeilGatewayClosed") return;
+                  if(event.data?.kind !== "RouteLatchGatewayClosed") return;
                   event.stopImmediatePropagation();
-                  window.dispatchEvent(new Event("veil-gateway-closed"));
+                  window.dispatchEvent(new Event("routelatch-gateway-closed"));
                 });
                 return worker;
               }`;

@@ -1,0 +1,21 @@
+Here's Route Latch. Watch what happens when we cut the connection to Nim. Both balance checks are blocked.
+
+You know your transactions are public. But did you know that even checking your balance can link your wallet address to your I P?
+
+Let's try it in Firefox, on the B N B Smart Chain testnet. I'll connect to Nim and check my exit I P. The entry gateway can still see my connection.
+
+Now I'll refresh both balances. On the right, you can see each request and how long it took. The node still sees my wallet address.
+
+Let's send half my wrapped B N B to another test account. We've automated approval for this demo. Route Latch estimates the fee, signs locally, and sends the transaction through Nim.
+
+Did the tokens actually move? Route Latch checks the transfer event in the receipt. The contract, both addresses, and the amount all match. And there's the new balance, exactly half of what we started with.
+
+Here's the part I really wanted to test. What happens if I disconnect and hit refresh?
+
+It's blocked. The timestamp hasn't changed.
+
+We also cut the gateway with a firewall. Both attempts were blocked, even though we could still reach the node directly.
+
+So, how long does it take? In our latest test, the median balance check took about half a second through Nim, versus ninety-two milliseconds directly.
+
+Try Route Latch in Firefox. The code, receipts, and test results are on GitHub.

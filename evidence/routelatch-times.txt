@@ -1,0 +1,191 @@
+eth_getBalance Blocked 0
+CSP https://bsc-testnet-rpc.publicnode.com/
+wss://nym-exit.ro-16.lunardao.net:9001/
+Connect OK 4334
+Exit IP OK 4880
+different IP True
+eth_chainId OK 8748
+eth_invalidMethod Error 662
+trial 0 eth_getBalance
+direct eth_getBalance OK 90
+eth_getBalance OK 717
+trial 0 eth_call
+direct eth_call OK 96
+eth_call OK 676
+trial 0 eth_estimateGas
+direct eth_estimateGas OK 86
+eth_estimateGas OK 548
+trial 1 eth_getBalance
+direct eth_getBalance OK 78
+eth_getBalance OK 542
+trial 1 eth_call
+direct eth_call OK 174
+eth_call OK 635
+trial 1 eth_estimateGas
+direct eth_estimateGas OK 271
+eth_estimateGas OK 858
+trial 2 eth_getBalance
+direct eth_getBalance OK 72
+eth_getBalance OK 1554
+trial 2 eth_call
+direct eth_call OK 113
+eth_call OK 697
+trial 2 eth_estimateGas
+direct eth_estimateGas OK 111
+eth_estimateGas OK 462
+trial 3 eth_getBalance
+direct eth_getBalance OK 151
+eth_getBalance OK 627
+trial 3 eth_call
+direct eth_call OK 74
+eth_call OK 797
+trial 3 eth_estimateGas
+direct eth_estimateGas OK 77
+eth_estimateGas OK 567
+trial 4 eth_getBalance
+direct eth_getBalance OK 93
+eth_getBalance OK 827
+trial 4 eth_call
+direct eth_call OK 77
+eth_call OK 536
+trial 4 eth_estimateGas
+direct eth_estimateGas OK 93
+eth_estimateGas OK 603
+trial 5 eth_getBalance
+direct eth_getBalance OK 82
+eth_getBalance OK 504
+trial 5 eth_call
+direct eth_call OK 76
+eth_call OK 355
+trial 5 eth_estimateGas
+direct eth_estimateGas OK 81
+eth_estimateGas OK 449
+trial 6 eth_getBalance
+direct eth_getBalance OK 93
+eth_getBalance OK 408
+trial 6 eth_call
+direct eth_call OK 174
+eth_call OK 740
+trial 6 eth_estimateGas
+direct eth_estimateGas OK 101
+eth_estimateGas OK 529
+trial 7 eth_getBalance
+direct eth_getBalance OK 78
+eth_getBalance OK 718
+trial 7 eth_call
+direct eth_call OK 75
+eth_call OK 608
+trial 7 eth_estimateGas
+direct eth_estimateGas OK 182
+eth_estimateGas OK 653
+trial 8 eth_getBalance
+direct eth_getBalance OK 99
+eth_getBalance OK 492
+trial 8 eth_call
+direct eth_call OK 106
+eth_call OK 750
+trial 8 eth_estimateGas
+direct eth_estimateGas OK 111
+eth_estimateGas OK 628
+trial 9 eth_getBalance
+direct eth_getBalance OK 84
+eth_getBalance OK 475
+trial 9 eth_call
+direct eth_call OK 213
+eth_call OK 698
+trial 9 eth_estimateGas
+direct eth_estimateGas OK 80
+eth_estimateGas OK 656
+trial 10 eth_getBalance
+direct eth_getBalance OK 137
+eth_getBalance OK 477
+trial 10 eth_call
+direct eth_call OK 182
+eth_call OK 532
+trial 10 eth_estimateGas
+direct eth_estimateGas OK 206
+eth_estimateGas OK 1083
+trial 11 eth_getBalance
+direct eth_getBalance OK 277
+eth_getBalance OK 497
+trial 11 eth_call
+direct eth_call OK 86
+eth_call OK 1001
+trial 11 eth_estimateGas
+direct eth_estimateGas OK 91
+eth_estimateGas OK 593
+trial 12 eth_getBalance
+direct eth_getBalance OK 123
+eth_getBalance OK 571
+trial 12 eth_call
+direct eth_call OK 98
+eth_call OK 868
+trial 12 eth_estimateGas
+direct eth_estimateGas OK 72
+eth_estimateGas OK 540
+trial 13 eth_getBalance
+direct eth_getBalance OK 72
+eth_getBalance OK 449
+trial 13 eth_call
+direct eth_call OK 110
+eth_call OK 662
+trial 13 eth_estimateGas
+direct eth_estimateGas OK 186
+eth_estimateGas OK 609
+trial 14 eth_getBalance
+direct eth_getBalance OK 87
+eth_getBalance OK 422
+trial 14 eth_call
+direct eth_call OK 85
+eth_call OK 677
+trial 14 eth_estimateGas
+direct eth_estimateGas OK 193
+eth_estimateGas OK 571
+trial 15 eth_getBalance
+direct eth_getBalance OK 133
+eth_getBalance OK 1633
+trial 15 eth_call
+direct eth_call OK 102
+eth_call OK 449
+trial 15 eth_estimateGas
+direct eth_estimateGas OK 98
+eth_estimateGas OK 352
+trial 16 eth_getBalance
+direct eth_getBalance OK 86
+eth_getBalance OK 472
+trial 16 eth_call
+direct eth_call OK 101
+eth_call OK 517
+trial 16 eth_estimateGas
+direct eth_estimateGas OK 73
+eth_estimateGas OK 608
+trial 17 eth_getBalance
+direct eth_getBalance OK 111
+eth_getBalance OK 613
+trial 17 eth_call
+direct eth_call OK 93
+eth_call OK 640
+trial 17 eth_estimateGas
+direct eth_estimateGas OK 79
+eth_estimateGas OK 560
+trial 18 eth_getBalance
+direct eth_getBalance OK 84
+eth_getBalance OK 370
+trial 18 eth_call
+direct eth_call OK 108
+eth_call OK 598
+trial 18 eth_estimateGas
+direct eth_estimateGas OK 219
+eth_estimateGas OK 571
+trial 19 eth_getBalance
+direct eth_getBalance OK 130
+eth_getBalance OK 472
+trial 19 eth_call
+direct eth_call OK 113
+eth_call OK 479
+trial 19 eth_estimateGas
+direct eth_estimateGas OK 137
+eth_estimateGas OK 1148
+Tunnel Blocked 0
+eth_getBalance Blocked 0
+reload-done

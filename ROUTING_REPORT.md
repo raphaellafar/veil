@@ -1,4 +1,23 @@
-# Veil routing evidence · preliminary
+# RouteLatch routing evidence
+
+## Firefox ESR verification · 19 December 2026
+
+The [wallet capture](evidence/routelatch-audit.txt) used Firefox ESR 153.9.0 and the container procedure below. The input routelatch.zip SHA-256 was `66ecd2f75b65fc65ab268324f112c15a81cec06e7d260b71f277fa409e4d2ec0`. The harness appended an automated UI scenario in memory. The [clean profile](evidence/routelatch-baseline.txt) captured 1070 outbound packets in 74 seconds. The wallet captured 3687 in 33 seconds. Both reported zero kernel drops. Compare destinations only.
+
+The only additional hosts were validator.nymtech.net and silentrelay11.testnet25.capetown. We observed no direct RPC or echo DNS lookup or connection during this run. CSP blocked a native RPC fetch. At 26 seconds the firewall blocked TCP 9001 and the test closed the established socket. Both refresh attempts were blocked and the balance timestamp stayed unchanged. A separate client reached chain 97 after capture with the rule still active. This run covered setup, echo and balance reads. Historical transfers below were separate. An earlier attempt stopped at the echo check before the fault test. These observations cannot rule out every leak.
+
+### Keyless probe · median / p95 in milliseconds
+
+| Method | Direct | Nym |
+|---|---:|---:|
+| eth_getBalance | 91.5 / 151 | 500.5 / 1554 |
+| eth_call | 101.5 / 182 | 651 / 868 |
+| eth_estimateGas | 99.5 / 219 | 582 / 1083 |
+
+[Samples](evidence/routelatch-times.txt) from a separate Firefox ESR container run of tests/firefox.py with the container geckodriver path and log location. All 20 attempts per cell succeeded. The echo service saw different IPs. Setup took 4334 ms, echo 4880 ms and first chain ID 8748 ms. The warm measurements use Python for direct controls and Firefox for Nym, so differences include client overhead. Compute nearest-rank p95 with `python3 tests/stats.py < evidence/routelatch-times.txt`.
+
+## Historical RouteLatch measurements
+
 
 19 Dec 2026, Ubuntu 24.04.5, Firefox 161.0.1 Snap headless, Selenium 4.55, Node 22.22.2, mix-fetch 3.1.2. No Git HEAD existed. Measurements are from the keyless feasibility build before UI integration and a subsequent tunnel-state handling change. Repeat on the tagged submission.
 
@@ -33,7 +52,7 @@ The keyless extension attempted a native fetch to RPC and received a CSP violati
 
 ## Repeat locally
 
-On Ubuntu with Snap Firefox and /snap/bin/geckodriver, use an isolated Python environment with selenium==4.55.0. Run npm ci first. Only use the privileged WebDriver flag in the disposable test profile. The probe contains no wallet or keys. Python makes direct requests. The probe intentionally attempts a blocked direct fetch. Neither is included in veil.zip.
+On Ubuntu with Snap Firefox and /snap/bin/geckodriver, use an isolated Python environment with selenium==4.55.0. Run npm ci first. Only use the privileged WebDriver flag in the disposable test profile. The probe contains no wallet or keys. Python makes direct requests. The probe intentionally attempts a blocked direct fetch. Neither is included in routelatch.zip.
 
     npm run probe | tee run.txt
     python3 tests/stats.py < run.txt
@@ -49,15 +68,15 @@ Compare identical cases in tests/cases.json. Verify 20 pairs per method and relo
 Firefox ESR 153.9.0, Debian Bookworm, geckodriver 0.36.0, isolated Docker network namespaces. The [clean profile](evidence/network-baseline.txt) ran for 58 s (840 outbound packets). The [wallet profile](evidence/network-audit.txt) ran for 35 s (3877 outbound packets). Both reported zero kernel drops. Compare destinations, not packet rates. Test input ZIP SHA-256 was 0d0412b8f792bbd35c64979a4ebd2e09d28093e0f664f202b4803dc64efd46eb. The harness appended a disposable UI scenario to app.js in memory.
 
 - Both profiles contacted Firefox remote settings, attachments and content signature services. CDN addresses varied. Firefox resolver logs, plaintext DNS questions (TRR disabled), TLS SNI and TCP destinations agreed. Localhost is local automation.
-- Only two additional remote names appeared with Veil. Topology used validator.nymtech.net at 92.39.63.14:443. WSS used gw-nl-01.nym.aethergate.org at 152.53.105.109:9001. The _9001._https DNS question refers to that same gateway. No local DNS or direct socket to PublicNode or ipify was observed. A native RPC fetch produced a CSP violation.
+- Only two additional remote names appeared with RouteLatch. Topology used validator.nymtech.net at 92.39.63.14:443. WSS used gw-nl-01.nym.aethergate.org at 152.53.105.109:9001. The _9001._https DNS question refers to that same gateway. No local DNS or direct socket to PublicNode or ipify was observed. A native RPC fetch produced a CSP violation.
 - After echo and balance reads, at 27 s the container firewall rejected TCP 9001 and ss destroyed the established connection. Both refresh attempts were blocked and the displayed balance timestamp stayed unchanged. The first attempt was about seven seconds after the cut. After capture stopped, a separate curl request in that namespace returned chain 97 while the firewall rule remained active.
 - [Before the fix](evidence/network-before.txt), the first refresh waited for a 90 s timeout. The worker now reports socket closure to its own wallet tab, which blocks and aborts waiting requests. A previously broadcast transaction can still settle.
-- Scope covers startup, echo, balances and an external disconnect on ESR. The previous live transfers and stable Snap run were separate. These observations cannot establish the contents of encrypted streams or rule out every possible leak. The test only handles gateways on port 9001 and fails if none is connected. Earlier Snap-only host discrepancies were absent here and remain unattributed.
+- Scope covers startup, echo, balances and an external disconnect on ESR. The previous live transfers and stable Snap run were separate. An earlier attempt stopped at the echo check before the fault test. These observations cannot establish the contents of encrypted streams or rule out every possible leak. The test only handles gateways on port 9001 and fails if none is connected. Earlier Snap-only host discrepancies were absent here and remain unattributed.
 
 ### Reproduce from repository root on Linux x86-64
 
     npm ci && npm run build
-    docker build -t veil-audit tests/network
+    docker build -t routelatch-audit tests/network
     bash tests/network/audit.sh baseline 55 > baseline.txt
     bash tests/network/audit.sh audit > audit.txt
     python3 tests/network/check.py baseline.txt audit.txt

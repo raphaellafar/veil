@@ -11,7 +11,7 @@ export function transport(report) {
     id = 0,
     stopped = false;
   const controller = new AbortController();
-  window.addEventListener("veil-gateway-closed", () => {
+  window.addEventListener("routelatch-gateway-closed", () => {
     if (state === "Ready") block();
   });
   function block() {

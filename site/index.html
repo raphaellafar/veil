@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Veil - Private RPC for BSC Testnet</title>
+    <title>RouteLatch - Private RPC for BSC Testnet</title>
     <meta
       name="description"
       content="Try a Firefox wallet that sends BSC Testnet requests through the Nym mixnet. Inspect live transaction receipts, timing samples and network tests."
@@ -228,15 +228,125 @@
           font-size: clamp(47px, 10vw, 68px);
         }
       }
+
+      .shot {
+        color: white;
+        background-color: #083d32;
+        background-image: radial-gradient(#ffffff15 1px, transparent 1px);
+        background-size: 18px 18px;
+        padding: clamp(20px, 3vw, 42px);
+        scroll-margin: 20px;
+      }
+      .shot small,
+      .shot a {
+        color: #aff7d2;
+      }
+      .rail {
+        display: flex;
+        align-items: center;
+        margin: 36px 0;
+        font: 600 15px monospace;
+      }
+      .rail span {
+        padding: 10px;
+        border: 1px solid #78d5aa;
+        border-radius: 10px;
+        background: #124f40;
+      }
+      .rail i {
+        flex: 1;
+        border-top: 3px solid #95ecbb;
+        position: relative;
+      }
+      .shot:is([data-step="1"], [data-step="2"]) i {
+        border-top: 2px dashed #adc7bb;
+      }
+      .shot:is([data-step="1"], [data-step="2"]) i:first-of-type:after {
+        content: "×";
+        color: #ffd281;
+        background: #083d32;
+        position: absolute;
+        left: 50%;
+        transform: translate(-50%, -55%);
+        font: 32px monospace;
+      }
+      .shot h3 {
+        font-size: clamp(23px, 2.4vw, 36px);
+        letter-spacing: -0.04em;
+      }
+      .shot[data-step="2"] h3 {
+        color: #ffd281;
+      }
+      .shot #detail {
+        color: #d5eee3;
+        font-size: 16px;
+        min-height: 5em;
+      }
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+        margin: 18px 0;
+      }
+      .steps button {
+        border: 1px solid #8cc4b0;
+        background: #124f40;
+        color: white;
+        font: 600 14px/1.35 system-ui;
+        padding: 12px 4px;
+        border-radius: 9px;
+        cursor: pointer;
+      }
+      .steps [aria-pressed="true"] {
+        background: #aff7d2;
+        color: #083d32;
+      }
+      .source {
+        font: 13px/1.8 monospace;
+        color: #d5eee3;
+      }
+      .preview {
+        margin-bottom: 60px;
+      }
+      @media (max-width: 480px) {
+        .rail span {
+          font-size: 13px;
+          padding: 7px;
+        }
+        .steps button {
+          font-size: 12px;
+        }
+        .shot #detail {
+          min-height: 7em;
+        }
+        .hero > * {
+          min-width: 0;
+        }
+        .source {
+          font-size: 12px;
+        }
+        .links {
+          font-size: 14px;
+        }
+      }
     </style>
   </head>
   <body>
     <nav class="wrap">
       <div class="brand">
         <svg viewBox="0 0 40 36" aria-hidden="true">
-          <path fill="#117858" d="M0 3h10l10 18L30 3h10L22 35h-4z" />
-          <path fill="#77c799" d="M14 3h12l-6 11z" /></svg
-        >Veil
+          <rect width="40" height="36" rx="10" fill="#07533f" />
+          <g
+            fill="none"
+            stroke="#adf5cc"
+            stroke-width="3"
+            stroke-linecap="round"
+          >
+            <circle cx="10" cy="22" r="3" />
+            <circle cx="30" cy="22" r="3" />
+            <path d="M12 19L27 10" />
+          </g></svg
+        >RouteLatch
       </div>
       <div class="links">
         <a href="#demo">Demo</a><a href="#evidence">Evidence</a
@@ -248,39 +358,102 @@
       <div class="hero wrap">
         <div>
           <small>FIREFOX DESKTOP &nbsp; / &nbsp; BSC TESTNET</small>
-          <h1>Keep your IP <em>out of RPC.</em></h1>
+          <h1>No Nym connection? <em>No RPC requests.</em></h1>
           <p>
-            Veil routes wallet requests through the Nym mixnet. If the tunnel
-            drops, requests stop. Test it with tBNB and WBNB.
+            RouteLatch sends wallet requests through Nym. If the connection
+            drops, new requests stop. Transfers stay public on BSC.
           </p>
           <div class="actions">
-            <a href="veil.zip" download>Download ZIP ↓</a
-            ><a href="#demo">▷ Watch demo</a>
+            <a href="#replay" id="start">Replay outage test ↓</a
+            ><a href="#install">Install in Firefox</a>
           </div>
         </div>
-        <div class="shot">
-          <img
-            src="wallet.webp"
-            alt="Veil wallet showing test balances and the Nym session activity in Firefox"
-          />
-        </div>
+        <section
+          class="shot"
+          id="replay"
+          aria-label="Recorded gateway failure"
+          tabindex="-1"
+        >
+          <small>FIREFOX ESR / TEST REPLAY</small>
+          <div class="rail" aria-hidden="true">
+            <span>Firefox</span><i></i><span>Nym</span><i></i><span>RPC</span>
+          </div>
+          <div aria-live="polite">
+            <h3 id="result">Balance updated</h3>
+            <p id="detail">
+              Firefox reached the BSC endpoint through Nym before the gateway
+              was cut.
+            </p>
+          </div>
+          <div class="steps" role="group" aria-label="Replay steps">
+            <button aria-pressed="true">1 · Connected</button
+            ><button aria-pressed="false">2 · Cut gateway</button
+            ><button aria-pressed="false">3 · Refresh twice</button>
+          </div>
+          <div class="source">
+            19 Dec 2026 · Recorded data, no live calls<br /><a
+              href="evidence/routelatch-audit.txt"
+              >Packet log</a
+            >
+            · <a href="evidence/routelatch-baseline.txt">Control</a> ·
+            <a href="ROUTING_REPORT.md">Reproduce</a>
+          </div>
+        </section>
       </div>
+      <script>
+        const replay = document.querySelector("#replay"),
+          steps = [...replay.querySelectorAll("button")];
+        const frames = [
+          [
+            document.querySelector("#result").textContent,
+            document.querySelector("#detail").textContent,
+          ],
+          [
+            "Gateway cut",
+            "The test firewall cut TCP port 9001 and closed the gateway connection.",
+          ],
+          [
+            "2 refreshes blocked",
+            "The balance timestamp stayed unchanged. A separate client later reached RPC with the firewall rule still active.",
+          ],
+        ];
+        let timer;
+        function frame(index) {
+          clearTimeout(timer);
+          replay.dataset.step = index;
+          steps.forEach((b, i) =>
+            b.setAttribute("aria-pressed", String(i === index)),
+          );
+          document.querySelector("#result").textContent = frames[index][0];
+          document.querySelector("#detail").textContent = frames[index][1];
+        }
+        steps.forEach((b, i) => (b.onclick = () => frame(i)));
+        document.querySelector("#start").onclick = () => {
+          frame(0);
+          timer = setTimeout(() => {
+            frame(1);
+            timer = setTimeout(() => frame(2), 2600);
+          }, 2200);
+        };
+      </script>
       <section class="dark" id="demo">
         <div class="wrap">
           <small>THE FIREFOX DEMO</small>
-          <h2>Send a token. Cut the connection.</h2>
-          <video controls preload="metadata" playsinline src="demo.mp4?v=2">
+          <h2>Cut the connection. Check the result.</h2>
+          <video controls preload="metadata" playsinline src="demo.mp4?v=6">
             <track
               kind="captions"
-              src="demo.vtt?v=2"
+              src="demo.vtt?v=6"
               srclang="en"
               label="English"
             />
           </video>
           <p>
-            Recorded on BSC Testnet with automated test approval and edited wait
-            times. Narration generated with ElevenLabs (Jessica).
-            <a href="demo.mp4?v=2">Open video ↗</a>
+            The walkthrough uses earlier BSC Testnet footage with updated
+            branding, automated test approval and shortened waits. The final
+            timings come from the latest ESR probe. Narration by Rachel – Social
+            Media Narrator (ElevenLabs).
+            <a href="demo.mp4?v=6">Open video ↗</a>
           </p>
         </div>
       </section>
@@ -311,26 +484,27 @@
             >
           </article>
           <article>
-            <h3>602 ms via Nym</h3>
+            <h3>500.5 ms via Nym</h3>
             <p>
-              Median tBNB balance lookup took 61 ms directly. We measured 20
-              attempts per route for each of three operations.
+              On the ESR probe, the median balance lookup took 91.5 ms directly.
+              We measured 20 attempts per route for each of three operations.
             </p>
-            <a href="evidence/times.txt">See the timings ↗</a>
+            <a href="evidence/routelatch-times.txt">See the timings ↗</a>
           </article>
         </div>
       </section>
       <section class="wrap split" id="install">
         <div>
           <small>CHAIN ID 97</small>
-          <h2>Try Veil in Firefox</h2>
+          <h2>Try RouteLatch</h2>
           <p>
-            Experimental test build. Never use real funds or an existing wallet
-            phrase.
+            New extension ID. Previous vaults and pending transfers do not carry
+            over. Finish pending transfers before switching. Experimental test
+            build. Never use real funds or an existing wallet phrase.
           </p>
           <div class="actions">
-            <a href="veil.zip" download>Download ZIP ↓</a
-            ><a href="veil.sha256">SHA-256</a>
+            <a href="routelatch.zip" download>Download ZIP ↓</a
+            ><a href="routelatch.sha256">SHA-256</a>
           </div>
         </div>
         <ol>
@@ -351,6 +525,25 @@
             unchanged balance timestamp.
           </li>
         </ol>
+      </section>
+      <section class="wrap split preview">
+        <img
+          src="wallet.webp"
+          alt="RouteLatch wallet setup with the Nym route blocked before connecting"
+        />
+        <div>
+          <small>PRIVACY BOUNDARIES</small>
+          <h2>Who can see what?</h2>
+          <p><b>BSC</b> publicly records sender, recipient and amount.</p>
+          <p>
+            <b>The RPC provider</b> sees wallet queries and can link them
+            together.
+          </p>
+          <p>
+            <b>The Nym gateway</b> sees your connection. Setup contacts the
+            topology service directly. Check IP only tests the echo request.
+          </p>
+        </div>
       </section>
     </main>
     <footer class="wrap">

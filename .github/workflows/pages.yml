@@ -1,4 +1,4 @@
-name: Publish Veil
+name: Publish RouteLatch
 on:
   push:
     branches: [main]
@@ -24,7 +24,7 @@ jobs:
         with:
           node-version: 22
       - run: npm ci && npm test && npm run site
-      - run: cd site && sha256sum -c veil.sha256 && test -s demo.mp4
+      - run: cd site && sha256sum -c routelatch.sha256 && test -s demo.mp4
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site

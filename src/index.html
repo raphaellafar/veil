@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Veil · BSC Testnet</title>
+    <title>RouteLatch · BSC Testnet</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body data-state="Blocked">
@@ -11,9 +11,18 @@
       <div class="row wrap">
         <strong class="brand"
           ><svg viewBox="0 0 40 36" aria-hidden="true">
-            <path fill="#117858" d="M0 3h10l10 18L30 3h10L22 35h-4z" />
-            <path fill="#77c799" d="M14 3h12l-6 11z" /></svg
-          >Veil</strong
+            <rect width="40" height="36" rx="10" fill="#07533f" />
+            <g
+              fill="none"
+              stroke="#adf5cc"
+              stroke-width="3"
+              stroke-linecap="round"
+            >
+              <circle cx="10" cy="22" r="3" />
+              <circle cx="30" cy="22" r="3" />
+              <path d="M12 19L27 10" />
+            </g></svg
+          >RouteLatch</strong
         ><span class="network"><i></i>BSC Testnet <small>97</small></span
         ><button id="lock" hidden>Lock wallet</button>
       </div>
@@ -26,23 +35,27 @@
       <main>
         <section>
           <div class="hero">
-            <svg
-              id="waves"
-              viewBox="0 0 600 210"
-              preserveAspectRatio="none"
-              aria-hidden="true"
-            ></svg>
+            <svg id="circuit" viewBox="-130 -130 260 260" aria-hidden="true">
+              <path id="guilloche" />
+              <circle r="35" stroke-dasharray="1 3" />
+              <circle r="30" />
+              <g class="contact">
+                <circle cx="-14" cy="5" r="4" />
+                <circle cx="14" cy="5" r="4" />
+                <path d="M-10 5H10" />
+              </g>
+            </svg>
             <div id="welcome">
               <small>PRIVATE RPC VIA NYM</small>
               <h2 id="greet">Your test wallet</h2>
               <p>
-                Keys stay on this device. Network requests go through the Nym
+                Keys stay on this device. Wallet RPC calls go through the Nym
                 mixnet.
               </p>
             </div>
             <div id="funds" hidden>
               <div class="row">
-                <small>AVAILABLE BALANCE</small
+                <small id="freshness">BALANCE</small
                 ><button id="refresh">↻ Refresh</button>
               </div>
               <h2 id="balance">- tBNB</h2>
@@ -75,8 +88,8 @@
               /></label>
               <button class="primary" type="submit" id="unlock"></button>
               <p class="hint">
-                Never enter a real recovery phrase. Veil locks after 5 minutes
-                of inactivity.
+                Never enter a real recovery phrase. RouteLatch locks after 5
+                minutes of inactivity.
               </p>
             </form>
             <div hidden id="account">
@@ -111,7 +124,7 @@
           <section class="inner route">
             <div class="row">
               <h3>Nym connection</h3>
-              <b id="state">Blocked</b>
+              <b id="state" role="status">Blocked</b>
             </div>
             <div class="path" aria-label="Configured route">
               <div>
@@ -149,7 +162,7 @@
           <section class="inner activity">
             <div class="row">
               <h3>Session activity</h3>
-              <span id="count">0 blocked</span>
+              <span id="count" aria-live="polite">0 blocked calls</span>
             </div>
             <div id="empty">No requests yet. Connect to start a session.</div>
             <ol id="log" aria-label="Latest operations"></ol>
@@ -157,10 +170,19 @@
         </aside>
       </main>
       <footer role="status" id="status">Wallet locked</footer>
-      <p class="hint privacy">
-        Transfers are public. The RPC sees addresses and queries. The gateway
-        sees your connection. Other tabs are outside Veil.
-      </p>
+      <details class="hint privacy">
+        <summary>Who can see what?</summary>
+        <p>
+          BSC publicly records sender, recipient and amount. The RPC sees
+          queries and addresses. The Nym gateway sees your connection. Network
+          setup contacts the topology service directly.
+        </p>
+        <p>
+          Check IP only tests the echo request. Other tabs and explorer links
+          use your usual connection. Disconnecting cannot cancel a broadcast
+          transaction.
+        </p>
+      </details>
     </div>
     <script src="app.js"></script>
   </body>

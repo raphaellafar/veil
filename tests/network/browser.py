@@ -12,7 +12,7 @@ with webdriver.Firefox(options=opts, service=service) as driver:
     if sys.argv[1] == "baseline":
         time.sleep(int(sys.argv[2]))
         sys.exit()
-    with zipfile.ZipFile("/veil.zip") as src, zipfile.ZipFile("/tmp/test.zip","w") as out:
+    with zipfile.ZipFile("/routelatch.zip") as src, zipfile.ZipFile("/tmp/test.zip","w") as out:
         for name in src.namelist():
             content = src.read(name)
             if name == "app.js":

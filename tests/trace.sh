@@ -1,6 +1,6 @@
 #!/bin/bash
 set -eu
-dir=$(mktemp -d "$HOME/snap/firefox/common/veil.XXXXXX")
+dir=$(mktemp -d "$HOME/snap/firefox/common/routelatch.XXXXXX")
 trap 'rm -rf "$dir"' EXIT
 export MOZ_LOG="nsHostResolver:5,nsSocketTransport:5"
 export MOZ_LOG_FILE="$dir/net"

@@ -4,22 +4,46 @@ import { chain, token, fmt } from "./chain.js";
 const $ = (id) => document.getElementById(id),
   show = (id, s) => ($(id).textContent = s),
   status = (s) => show("status", s);
+// One fixed engraving for all wallets. Each contour twists a little further.
+function engrave(lobes = 7, layers = 24, twist = 1.32) {
+  const segments = lobes * 32;
+  const lines = [];
+  for (let i = 0; i < layers; i++) {
+    const t = i / (layers - 1);
+    for (let j = 0; j < segments; j++) {
+      const angle = (2 * Math.PI * j) / segments;
+      const ripple = Math.cos(lobes * (angle - twist * t));
+      const radius = 52 + 48 * t + (12 + 13 * t) * ripple;
+      lines.push(
+        j ? "L" : "M",
+        (radius * Math.cos(angle)).toFixed(1),
+        " ",
+        (radius * Math.sin(angle)).toFixed(1),
+      );
+    }
+    lines.push("Z");
+  }
+  $("guilloche").setAttribute("d", lines.join(""));
+}
+engrave();
 let wallet,
   blocked = 0,
   timer,
   busy = false;
-for (let i = 0; i < 36; i++) {
-  const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-  path.setAttribute(
-    "d",
-    `M ${90 + i * 7} 240 C 420 ${240 - i * 7}, 420 ${165 + i * 4}, 630 ${-80 + i * 6}`,
-  );
-  $("waves").append(path);
-}
+let refreshGroup;
 let stopped = false;
 function render() {
   document.body.dataset.state = t.state;
   show("state", t.state);
+  show(
+    "freshness",
+    $("time").textContent
+      ? stopped
+        ? "LAST KNOWN BALANCE"
+        : "BALANCE"
+      : "BALANCE",
+  );
+  show("refresh", stopped ? "Try refresh" : "↻ Refresh");
   $("connect").hidden = stopped || t.state === "Ready";
   $("cut").hidden = stopped || t.state !== "Ready";
   $("reload").hidden = !stopped;
@@ -39,7 +63,7 @@ function render() {
 }
 const t = transport((name, result, ms) => {
   if (result === "Blocked" && name !== "Tunnel") {
-    show("count", "Blocked attempts · " + ++blocked);
+    show("count", "Blocked calls · " + ++blocked);
     $("count").classList.add("hit");
   }
   if (name === "Tunnel" && result === "Blocked") {
@@ -60,7 +84,8 @@ const t = transport((name, result, ms) => {
     result === "Blocked" ? "-" : ms.toLocaleString() + " ms",
     outcome,
   );
-  $("log").prepend(row);
+  if (refreshGroup && name.startsWith("eth_")) refreshGroup.append(row);
+  else $("log").prepend(row);
   if ($("log").childElementCount > 40) $("log").lastChild.remove();
 });
 const api = chain(t.rpc);
@@ -186,10 +211,29 @@ action("connect", async () => {
 });
 action("ip", async () => show("exit", await t.ip()));
 async function refresh() {
-  const [b, w] = await api.balances(wallet.address);
-  show("balance", fmt(b) + " tBNB");
-  show("wrapped", fmt(w) + " WBNB");
-  show("time", "Updated " + new Date().toLocaleString());
+  const item = document.createElement("li"),
+    group = document.createElement("details"),
+    title = document.createElement("summary");
+  refreshGroup = document.createElement("ol");
+  title.textContent = "Refresh balance…";
+  group.append(title, refreshGroup);
+  item.className = "refreshGroup";
+  item.append(group);
+  $("log").prepend(item);
+  try {
+    const [b, w] = await api.balances(wallet.address);
+    title.textContent = "Refresh balance · OK";
+    show("balance", fmt(b) + " tBNB");
+    show("wrapped", fmt(w) + " WBNB");
+    show("time", "Updated " + new Date().toLocaleString());
+  } catch (error) {
+    title.textContent =
+      "Refresh balance · " +
+      (error.message === "Blocked" ? "Blocked" : "Failed");
+    throw error;
+  } finally {
+    refreshGroup = null;
+  }
 }
 action("refresh", refresh);
 async function check() {
@@ -206,7 +250,7 @@ async function check() {
 }
 action("check", check);
 action("send", () =>
-  navigator.locks.request("veil-send", async () => {
+  navigator.locks.request("routelatch-send", async () => {
     if (localStorage.pending) return "Check pending transaction";
     const plan = await api.prepare(
       wallet.address,
@@ -223,6 +267,7 @@ action("send", () =>
           "To " + to,
           asset === "tBNB" ? "" : "Contract " + token,
           "Max fee " + fmt(plan.fee) + " tBNB",
+          "Public on BSC · sender, recipient and amount",
           "Sign and send?",
         ].join("\n"),
       )

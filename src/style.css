@@ -122,17 +122,54 @@ label {
   padding: 28px;
   min-height: 188px;
   isolation: isolate;
+  overflow: hidden;
 }
-#waves {
+#circuit {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  width: 46%;
+  right: -5%;
+  top: 68%;
+  transform: translateY(-50%);
   z-index: -1;
+  pointer-events: none;
   stroke: #9af7bf;
   fill: none;
   stroke-width: 1;
-  opacity: 0.46;
+  opacity: 0.8;
+}
+#guilloche {
+  stroke-width: 0.8;
+  opacity: 0.65;
+}
+.contact {
+  stroke: #ffda95;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.contact path {
+  transform-origin: -14px 5px;
+  transform: rotate(-32deg);
+}
+[data-state="Ready"] .contact {
+  stroke: #acffdb;
+}
+[data-state="Ready"] .contact path {
+  transform: rotate(0);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .contact path {
+    transition: transform 0.35s ease;
+  }
+}
+@media (max-width: 520px) {
+  #circuit {
+    width: 40%;
+    top: 73%;
+    opacity: 0.48;
+  }
+  .hero #welcome p {
+    max-width: 65%;
+  }
 }
 .hero small {
   font-weight: 700;
@@ -439,5 +476,70 @@ footer.busy:before {
   }
   .pair {
     display: block;
+  }
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+.refreshGroup {
+  display: block;
+  height: auto;
+}
+.refreshGroup ol {
+  max-height: none;
+  margin: 0;
+}
+#time,
+li {
+  font-variant-numeric: tabular-nums;
+}
+[data-state="Blocked"] .path span:first-of-type {
+  position: relative;
+  border-color: #c78219;
+}
+[data-state="Blocked"] .path span:first-of-type:after {
+  content: "×";
+  position: absolute;
+  left: 50%;
+  top: -13px;
+  background: white;
+  color: #995400;
+  font: bold 22px/24px monospace;
+  transform: translateX(-50%);
+}
+[data-state="Blocked"] #freshness {
+  color: #ffdc94;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-state="Ready"] .path span {
+    position: relative;
+  }
+  [data-state="Ready"] .path span:before {
+    content: "";
+    position: absolute;
+    top: -5px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #126947;
+    animation: travel 3s linear infinite;
+  }
+  [data-state="Ready"] .path span:last-of-type:before {
+    animation-delay: 1.5s;
+  }
+  @keyframes travel {
+    0% {
+      left: 0;
+    }
+    50%,
+    100% {
+      left: 95%;
+      opacity: 0;
+    }
+    45% {
+      opacity: 1;
+    }
   }
 }
