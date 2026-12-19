@@ -7,3 +7,9 @@ site/*
 probe-dist/
 
 /.idea/
+
+.env
+.env.*
+!site/demo.mp4
+!site/demo.vtt
+!site/wallet.webp

@@ -1,0 +1,73 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.864
+A public transfer tells everyone which addresses
+exchanged tokens. A direct balance check can also
+
+00:00:05.864 --> 00:00:11.729
+tell the RPC operator where you connected from.
+Veil separates those two signals.
+
+00:00:13.000 --> 00:00:17.953
+This is the Firefox extension on BNB Smart Chain
+testnet. The wallet starts blocked. Once Nym is
+
+00:00:17.953 --> 00:00:22.906
+ready, the exit check shows the address seen by
+an external service. The gateway still sees your
+
+00:00:22.906 --> 00:00:25.382
+connection.
+
+00:00:27.000 --> 00:00:32.146
+Here are the real balances. The activity panel
+records each method and how long it took. The
+
+00:00:32.146 --> 00:00:37.292
+node sees the queries, but the requests travel
+through the mixnet.
+
+00:00:39.000 --> 00:00:44.611
+Let's send a small amount of wrapped BNB to our
+other test account. The demo automates approval
+
+00:00:44.611 --> 00:00:50.222
+for this specific transfer. Veil checks the
+network, estimates gas, signs locally and
+
+00:00:50.222 --> 00:00:53.028
+broadcasts through Nym.
+
+00:00:55.000 --> 00:00:59.733
+A transaction hash alone isn't enough. Veil
+checks the receipt and matches the token
+
+00:00:59.733 --> 00:01:04.467
+contract, sender, recipient and amount in the
+transfer event. The wrapped balance has now
+
+00:01:04.467 --> 00:01:06.833
+dropped by half.
+
+00:01:08.000 --> 00:01:13.355
+Now disconnect Nym and refresh. The request is
+blocked. The old balance keeps its timestamp. In
+
+00:01:13.355 --> 00:01:18.710
+a separate packet capture, we cut the gateway at
+the operating system level. Both refresh attempts
+
+00:01:18.710 --> 00:01:24.065
+were blocked, while the public node remained
+reachable.
+
+00:01:26.000 --> 00:01:31.684
+Privacy has a cost. Across twenty trials, median
+balance lookup took six hundred and two
+
+00:01:31.684 --> 00:01:37.368
+milliseconds through Nym, versus sixty one
+directly. Download the test build, inspect the
+
+00:01:37.368 --> 00:01:40.211
+receipts, and repeat the failure test yourself.

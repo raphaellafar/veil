@@ -1,5 +1,7 @@
 # Veil · Firefox Desktop × Nym × BSC Testnet
 
+[Download Veil](https://raphaellafar.github.io/veil/) · [Watch the demo](https://raphaellafar.github.io/veil/#demo) · [Routing report](ROUTING_REPORT.md)
+
 | Jury criterion | Evidence |
 |---|---|
 | Routing coverage 30% | [Transport](src/transport.js), [gateway check](src/guard.js), [packet audit](evidence/network-audit.txt), [baseline](evidence/network-baseline.txt) |
@@ -20,4 +22,4 @@ Confirmed through Nym on 19 December 2026 — [tBNB](https://testnet.bscscan.com
 5. If the result is unknown, use Check receipt or reload, unlock and reconnect. Never resend blindly. An indefinitely missing receipt blocks further sends. Disconnect → Refresh should increment the blocked count without changing the timestamp. Reload and reconnect.
 6. See [measurements](ROUTING_REPORT.md). Run `npm run site` to assemble the static download page in site/. Only publish after the release checks in [the brief](docs/BNB-Privacy-Hackathon-Nym-Firefox.md). [Deferred work](docs/PO_HAKATONIE.md).
 
-No mainnet, audit or production guarantees. Independent replay, final traffic review, publication, video and X post remain open.
+Testnet only. No independent security audit or production guarantees.

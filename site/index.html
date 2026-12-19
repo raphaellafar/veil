@@ -1,65 +1,367 @@
 <!doctype html>
 <html lang="en">
-  <meta charset="utf-8" /><meta
-    name="viewport"
-    content="width=device-width, initial-scale=1"
-  /><title>Veil · Nym for BSC</title>
-  <style>
-    body {
-      background: #0b141a;
-      color: #ecf6f5;
-      font: 19px/1.6 system-ui;
-      max-width: 780px;
-      margin: 9vh auto;
-      padding: 24px;
-    }
-    b,
-    a {
-      color: #79ebca;
-    }
-    h1 {
-      font-size: clamp(44px, 7vw, 80px);
-      letter-spacing: -0.05em;
-      line-height: 1.04;
-    }
-    section {
-      padding: 24px;
-      border-radius: 20px;
-      background: #14232c;
-      margin: 40px 0;
-    }
-    strong {
-      font-size: 32px;
-    }
-    a {
-      margin-right: 16px;
-    }
-  </style>
-  <b>◈ VEIL &nbsp; / &nbsp; FIREFOX DESKTOP</b>
-  <h1>Take your wallet RPC<br />through Nym.</h1>
-  <p>
-    Check tBNB and WBNB on BSC Testnet. Disconnect the tunnel and try again.
-    Watch Veil block the request.
-  </p>
-  <a href="veil.zip">Download test build ↓</a
-  ><a href="veil.sha256">SHA-256</a
-  ><a href="ROUTING_REPORT.md">Routing report</a>
-  <section>
-    <strong>60 / 60</strong> successful mixnet reads and gas estimates in one
-    benchmark. Median balance lookup took 602 ms through Nym and 61 ms directly.
-    <a href="evidence/times.txt">Raw timings</a>
-  </section>
-  <h2>Try it on a fresh profile</h2>
-  <p>
-    Unzip the download. Open about:debugging → This Firefox → Load Temporary
-    Add-on → manifest.json. Create a disposable account, connect and refresh.
-    Reinstall after restarting Firefox.
-  </p>
-  <p>
-    Experimental build. <a href="evidence/testnet-2026-12-19.md">Three confirmed testnet transactions</a>. Never use real
-    funds or an existing wallet phrase. Transactions are public. RPC can link
-    queries and the entry gateway sees your connection. Other tabs are
-    unprotected.
-  </p>
-  <a href="README.md">Demo guide</a>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Veil — Private RPC for BSC Testnet</title>
+    <meta
+      name="description"
+      content="Try a Firefox wallet that sends BSC Testnet requests through the Nym mixnet. Inspect live transaction receipts, timing samples and network tests."
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f6f8f4;
+        color: #10372e;
+        font:
+          17px/1.6 system-ui,
+          sans-serif;
+      }
+      .wrap {
+        width: min(1180px, 91%);
+        margin: auto;
+      }
+      nav,
+      .brand,
+      .links,
+      .actions,
+      footer {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        flex-wrap: wrap;
+      }
+      nav,
+      footer {
+        justify-content: space-between;
+        padding: 24px 0;
+      }
+      a {
+        color: inherit;
+        text-underline-offset: 5px;
+        font-weight: 600;
+      }
+      a:hover {
+        color: #168463;
+      }
+      .brand {
+        font-size: 30px;
+        font-weight: 750;
+        letter-spacing: -1.6px;
+        gap: 8px;
+      }
+      .brand svg {
+        width: 37px;
+      }
+      .links {
+        font-size: 15px;
+      }
+      .links a,
+      .actions a {
+        text-decoration: none;
+      }
+      .hero,
+      .split {
+        display: grid;
+        grid-template-columns: 1fr 1.15fr;
+        align-items: center;
+        gap: 5%;
+        padding: 65px 0 82px;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1,
+      h2 {
+        letter-spacing: -0.055em;
+        line-height: 1.04;
+        font-weight: 680;
+        text-wrap: balance;
+      }
+      h1 {
+        font-size: clamp(54px, 5.6vw, 82px);
+        margin: 18px 0 25px;
+      }
+      em {
+        color: #147654;
+        font-style: normal;
+      }
+      h2 {
+        font-size: clamp(36px, 4vw, 54px);
+        margin: 12px 0 24px;
+      }
+      p {
+        color: #49635b;
+        max-width: 52ch;
+      }
+      .hero p {
+        font-size: 19px;
+      }
+      small {
+        font-size: 12px;
+        letter-spacing: 1.8px;
+        font-weight: 750;
+        color: #167252;
+      }
+      .actions {
+        margin-top: 30px;
+        gap: 12px;
+      }
+      .actions a {
+        padding: 14px 21px;
+        border-radius: 12px;
+        font-size: 16px;
+        border: 1px solid #b5cfc4;
+      }
+      .actions a:first-child {
+        background: #10674f;
+        color: #fff;
+        border-color: #10674f;
+      }
+      .actions a:hover {
+        filter: brightness(0.91);
+      }
+      .shot {
+        background: radial-gradient(ellipse at 75% 20%, #2c8669, #0b372d 84%);
+        border-radius: 26px;
+        padding: 7% 5%;
+        box-shadow: 0 24px 42px -26px #0f443c66;
+      }
+      img,
+      video {
+        display: block;
+        width: 100%;
+        border-radius: 12px;
+      }
+      img {
+        box-shadow: 0 12px 24px #082c2777;
+      }
+      .dark {
+        background: #0b352c;
+        color: white;
+        padding: 68px 0;
+      }
+      .dark small,
+      .dark a {
+        color: #9bedc6;
+      }
+      .dark p {
+        color: #c3dfd2;
+        max-width: 72ch;
+        margin: 18px 0;
+      }
+      video {
+        background: #06261c;
+        max-height: 78vh;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+        margin-top: 30px;
+      }
+      article {
+        background: white;
+        border: 1px solid #d6e3db;
+        padding: 25px;
+        border-radius: 18px;
+      }
+      article p {
+        margin: 12px 0 20px;
+      }
+      article a,
+      footer {
+        font-size: 15px;
+      }
+      .info {
+        padding: 76px 0 18px;
+      }
+      .split {
+        border-top: 1px solid #d1dfd7;
+        margin-top: 50px;
+        align-items: start;
+      }
+      ol {
+        margin: 0;
+        padding-left: 28px;
+      }
+      li {
+        padding: 0 0 16px 8px;
+      }
+      li::marker {
+        font-weight: bold;
+        color: #107050;
+      }
+      code {
+        overflow-wrap: anywhere;
+      }
+      footer {
+        border-top: 1px solid #d1dfd7;
+        color: #48635a;
+      }
+      @media (max-width: 860px) {
+        .hero,
+        .split,
+        .grid {
+          grid-template-columns: 1fr;
+          gap: 28px;
+        }
+        .hero,
+        .split,
+        .dark,
+        .info {
+          padding: 40px 0;
+        }
+        .links {
+          gap: 15px;
+        }
+        nav {
+          gap: 10px;
+        }
+        h1 {
+          font-size: clamp(47px, 10vw, 68px);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="wrap">
+      <div class="brand">
+        <svg viewBox="0 0 40 36" aria-hidden="true">
+          <path fill="#117858" d="M0 3h10l10 18L30 3h10L22 35h-4z" />
+          <path fill="#77c799" d="M14 3h12l-6 11z" /></svg
+        >Veil
+      </div>
+      <div class="links">
+        <a href="#demo">Demo</a><a href="#evidence">Evidence</a
+        ><a href="#install">Install</a
+        ><a href="https://github.com/raphaellafar/veil">GitHub ↗</a>
+      </div>
+    </nav>
+    <main>
+      <div class="hero wrap">
+        <div>
+          <small>FIREFOX DESKTOP &nbsp; / &nbsp; BSC TESTNET</small>
+          <h1>Keep your IP <em>out of RPC.</em></h1>
+          <p>
+            Veil routes wallet requests through the Nym mixnet. If the tunnel
+            drops, requests stop. Test it with tBNB and WBNB.
+          </p>
+          <div class="actions">
+            <a href="veil.zip" download>Download ZIP ↓</a
+            ><a href="#demo">▷ Watch demo</a>
+          </div>
+        </div>
+        <div class="shot">
+          <img
+            src="wallet.webp"
+            alt="Veil wallet showing test balances and the Nym session activity in Firefox"
+          />
+        </div>
+      </div>
+      <section class="dark" id="demo">
+        <div class="wrap">
+          <small>THE FIREFOX DEMO</small>
+          <h2>Send a token. Cut the connection.</h2>
+          <video controls preload="metadata" playsinline src="demo.mp4">
+            <track
+              kind="captions"
+              src="demo.vtt"
+              srclang="en"
+              label="English"
+            />
+          </video>
+          <p>
+            Recorded on BSC Testnet with automated test approval and edited wait
+            times. Narration generated with ElevenLabs.
+            <a href="demo.mp4">Open video ↗</a>
+          </p>
+        </div>
+      </section>
+      <section class="wrap info" id="evidence">
+        <small>CHECK THE RESULTS</small>
+        <h2>Follow the evidence</h2>
+        <div class="grid">
+          <article>
+            <h3>On-chain receipts</h3>
+            <p>
+              Check the native transfer, WBNB deposit and token transfer against
+              block numbers, fees and balances.
+            </p>
+            <a
+              href="https://github.com/raphaellafar/veil/blob/main/evidence/testnet-2026-12-19.md"
+              >Inspect receipts ↗</a
+            >
+          </article>
+          <article>
+            <h3>Gateway failure</h3>
+            <p>
+              We cut the gateway in a container. Both refreshes were blocked. A
+              separate client could still reach the RPC.
+            </p>
+            <a
+              href="https://github.com/raphaellafar/veil/blob/main/ROUTING_REPORT.md"
+              >Read routing report ↗</a
+            >
+          </article>
+          <article>
+            <h3>602 ms via Nym</h3>
+            <p>
+              Median tBNB balance lookup took 61 ms directly. We measured 20
+              attempts per route for each of three operations.
+            </p>
+            <a href="evidence/times.txt">See the timings ↗</a>
+          </article>
+        </div>
+      </section>
+      <section class="wrap split" id="install">
+        <div>
+          <small>CHAIN ID 97</small>
+          <h2>Try Veil in Firefox</h2>
+          <p>
+            Experimental test build. Never use real funds or an existing wallet
+            phrase.
+          </p>
+          <div class="actions">
+            <a href="veil.zip" download>Download ZIP ↓</a
+            ><a href="veil.sha256">SHA-256</a>
+          </div>
+        </div>
+        <ol>
+          <li>
+            Verify the checksum, unzip the package and open
+            <code>about:debugging</code> in Firefox Desktop.
+          </li>
+          <li>
+            Choose <b>This Firefox → Load Temporary Add-on</b> and select
+            <code>manifest.json</code>. Repeat after restarting Firefox.
+          </li>
+          <li>
+            Create a disposable wallet. Connect to Nym, check the exit IP and
+            refresh balances.
+          </li>
+          <li>
+            Disconnect and refresh again. Look for a blocked attempt and an
+            unchanged balance timestamp.
+          </li>
+        </ol>
+      </section>
+    </main>
+    <footer class="wrap">
+      <p>
+        Transfers remain public. The RPC sees queries and addresses. The gateway
+        sees your connection. Other tabs and external links use your usual
+        connection.
+      </p>
+      <a href="https://github.com/raphaellafar/veil#reproduce"
+        >Full test guide ↗</a
+      >
+    </footer>
+  </body>
 </html>
