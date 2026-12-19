@@ -1,64 +1,167 @@
 <!doctype html>
 <html lang="en">
-  <meta charset="utf-8" /><title>Veil · BSC Testnet</title
-  ><link rel="stylesheet" href="style.css" />
-  <body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Veil · BSC Testnet</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-state="Blocked">
     <header>
-      <b>◈ Veil</b> BSC TESTNET · 97 <button id="lock">Lock</button>
+      <div class="row wrap">
+        <strong class="brand"
+          ><svg viewBox="0 0 40 36" aria-hidden="true">
+            <path fill="#117858" d="M0 3h10l10 18L30 3h10L22 35h-4z" />
+            <path fill="#77c799" d="M14 3h12l-6 11z" /></svg
+          >Veil</strong
+        ><span class="network"><i></i>BSC Testnet <small>97</small></span
+        ><button id="lock" hidden>Lock wallet</button>
+      </div>
     </header>
-    <p>
-      Test funds only. Never enter a real recovery phrase. Transfers are public.
-      RPC sees addresses and queries. The gateway sees your connection. Other
-      tabs are outside Veil.
-    </p>
-    <main>
-      <section>
-        <h2>Account</h2>
-        <div id="vault">
-          <input
-            type="password"
-            id="password"
-            placeholder="Local password · 12+ characters"
-            autocomplete="off"
-          /><input
-            type="password"
-            id="phrase"
-            placeholder="Test phrase · leave blank to create"
-            autocomplete="off"
-          /><button id="unlock"></button>
-        </div>
-        <div hidden id="account">
-          <code id="address"></code>
-          <h1 id="balance">— tBNB</h1>
-          <b id="wrapped">— WBNB</b>
-          <p id="time"></p>
-          <button id="refresh">Refresh balances</button>
-          <hr />
-          <select id="asset">
-            <option>tBNB</option>
-            <option>WBNB</option>
-            <option value="Wrap">Wrap tBNB → WBNB</option>
-          </select>
-          <input id="to" placeholder="Recipient · 0x…" /><input
-            id="amount"
-            placeholder="Amount"
-            inputmode="decimal"
-          /><button id="send">Review transfer</button>
-          <p id="receipt"></p>
-          <button id="check" hidden>Check receipt</button>
-        </div>
-      </section>
-      <section>
-        <h2>Nym · <span id="state">Blocked</span></h2>
-        <button id="connect">Connect</button>
-        <button id="cut">Disconnect</button>
-        <p id="exit">Exit IP · Not checked</p>
-        <button id="ip">Check exit IP</button>
-        <p id="count">Blocked attempts · 0</p>
-        <pre id="log"></pre>
-      </section>
-    </main>
-    <footer role="status" id="status">Ready to unlock</footer>
+    <div class="wrap">
+      <div class="intro row">
+        <h1>Wallet</h1>
+        <span class="warning">Test funds only</span>
+      </div>
+      <main>
+        <section>
+          <div class="hero">
+            <svg
+              id="waves"
+              viewBox="0 0 600 210"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            ></svg>
+            <div id="welcome">
+              <small>PRIVATE RPC VIA NYM</small>
+              <h2 id="greet">Your test wallet</h2>
+              <p>
+                Keys stay on this device. Network requests go through the Nym
+                mixnet.
+              </p>
+            </div>
+            <div id="funds" hidden>
+              <div class="row">
+                <small>AVAILABLE BALANCE</small
+                ><button id="refresh">↻ Refresh</button>
+              </div>
+              <h2 id="balance">— tBNB</h2>
+              <b id="wrapped">— WBNB</b>
+              <div id="time"></div>
+            </div>
+          </div>
+          <div class="inner">
+            <form id="vault" autocomplete="off">
+              <div class="tabs" id="tabs">
+                <button type="button" id="create" aria-pressed="true">
+                  Create wallet</button
+                ><button type="button" id="restore" aria-pressed="false">
+                  Restore wallet
+                </button>
+              </div>
+              <label id="recovery" hidden
+                >Test recovery phrase<input
+                  type="password"
+                  id="phrase"
+                  autocomplete="off"
+                  placeholder="Enter your test phrase"
+              /></label>
+              <label
+                >Local password<input
+                  type="password"
+                  id="password"
+                  autocomplete="off"
+                  placeholder="At least 12 characters"
+              /></label>
+              <button class="primary" type="submit" id="unlock"></button>
+              <p class="hint">
+                Never enter a real recovery phrase. Veil locks after 5 minutes
+                of inactivity.
+              </p>
+            </form>
+            <div hidden id="account">
+              <div class="row">
+                <code id="address"></code><button id="copy">Copy</button>
+              </div>
+              <h3>Transfer</h3>
+              <div class="pair">
+                <label
+                  >Asset<select id="asset">
+                    <option>tBNB</option>
+                    <option>WBNB</option>
+                    <option value="Wrap">Wrap tBNB → WBNB</option>
+                  </select></label
+                ><label
+                  >Amount<input
+                    id="amount"
+                    placeholder="0.00"
+                    inputmode="decimal"
+                /></label>
+              </div>
+              <label id="recipient"
+                >Recipient<input id="to" placeholder="0x…"
+              /></label>
+              <button class="primary" id="send">Review transfer</button>
+              <p id="receipt"></p>
+              <button id="check" hidden>Check receipt</button>
+            </div>
+          </div>
+        </section>
+        <aside>
+          <section class="inner route">
+            <div class="row">
+              <h3>Nym connection</h3>
+              <b id="state">Blocked</b>
+            </div>
+            <div class="path" aria-label="Configured route">
+              <div>
+                <svg viewBox="0 0 24 24">
+                  <rect x="3" y="5" width="18" height="13" rx="2" />
+                  <path d="M8 21h8M12 18v3" /></svg
+                >Wallet
+              </div>
+              <span></span>
+              <div>
+                <svg viewBox="0 0 24 24">
+                  <path d="M5 7l7 10 7-10M5 7h14" />
+                  <circle cx="5" cy="7" r="3" />
+                  <circle cx="19" cy="7" r="3" />
+                  <circle cx="12" cy="17" r="3" /></svg
+                >Nym mixnet
+              </div>
+              <span></span>
+              <div>
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"
+                  /></svg
+                >BSC RPC
+              </div>
+            </div>
+            <button class="primary" id="connect">Connect to Nym</button
+            ><button id="cut" hidden>Disconnect</button
+            ><button id="reload" hidden>Reload &amp; lock to reconnect</button>
+            <div class="row detail">
+              <div>Exit IP <code id="exit">Not checked</code></div>
+              <button id="ip" disabled>Check IP</button>
+            </div>
+          </section>
+          <section class="inner activity">
+            <div class="row">
+              <h3>Session activity</h3>
+              <span id="count">0 blocked</span>
+            </div>
+            <div id="empty">No requests yet. Connect to start a session.</div>
+            <ol id="log" aria-label="Latest operations"></ol>
+          </section>
+        </aside>
+      </main>
+      <footer role="status" id="status">Wallet locked</footer>
+      <p class="hint privacy">
+        Transfers are public. The RPC sees addresses and queries. The gateway
+        sees your connection. Other tabs are outside Veil.
+      </p>
+    </div>
     <script src="app.js"></script>
   </body>
 </html>

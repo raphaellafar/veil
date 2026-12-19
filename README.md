@@ -14,10 +14,10 @@ Confirmed through Nym on 19 December 2026 — [tBNB](https://testnet.bscscan.com
 ## Reproduce
 
 1. Node 22, npm and zip. Run `npm ci && npm test && npm run build`. Unzip veil.zip or use dist directly. Firefox Desktop → about:debugging → This Firefox → Load Temporary Add-on → manifest.json. Reload the temporary extension after restarting Firefox. Keep a disposable backup offline as temporary storage may disappear.
-2. Use one wallet tab. Choose a unique password of at least 12 characters. Leave the phrase blank to generate a disposable account or restore an English test BIP39 phrase at m/44'/60'/0'/0/0. Ethers encrypts the local JSON keystore. Lock reloads the tab, also after five idle minutes.
-3. Connect → Check exit IP → Refresh balances. Use only your public address at the [BNB testnet faucet](https://www.bnbchain.org/en/testnet-faucet). Availability and eligibility vary. No payout verified here.
+2. Use one wallet tab. Choose a unique password of at least 12 characters. Select **Create wallet** to generate a disposable account or **Restore wallet** to import an English test BIP39 phrase at m/44'/60'/0'/0/0. Ethers encrypts the local JSON keystore. Lock reloads the tab, also after five idle minutes.
+3. Connect to Nym → Check IP → Refresh. Use only your public address at the [BNB testnet faucet](https://www.bnbchain.org/en/testnet-faucet). Availability and eligibility vary. No payout verified here.
 4. Send a small tBNB amount to another test address. Review and approve. Choose Wrap to deposit some remaining tBNB for WBNB, leaving gas for both calls. Send less than the resulting WBNB balance. Record both transfer hashes and compare amounts and balances in the testnet explorer. Wrap is a separate transaction.
-5. If the result is unknown, use Check receipt or reload, unlock and reconnect. Never resend blindly. An indefinitely missing receipt blocks further sends. Disconnect → Refresh balances should increment the blocked count without changing the timestamp. Reload and reconnect.
+5. If the result is unknown, use Check receipt or reload, unlock and reconnect. Never resend blindly. An indefinitely missing receipt blocks further sends. Disconnect → Refresh should increment the blocked count without changing the timestamp. Reload and reconnect.
 6. See [measurements](ROUTING_REPORT.md). Run `npm run site` to assemble the static download page in site/. Only publish after the release checks in [the brief](docs/BNB-Privacy-Hackathon-Nym-Firefox.md). [Deferred work](docs/PO_HAKATONIE.md).
 
 No mainnet, audit or production guarantees. Independent replay, final traffic review, publication, video and X post remain open.
