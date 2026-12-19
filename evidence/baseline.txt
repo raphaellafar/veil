@@ -1,0 +1,5 @@
+      5 archive.mozilla.org
+     82 content-signature-2.cdn.mozilla.net
+    109 firefox-settings-attachments.cdn.mozilla.net
+     82 firefox.settings.services.mozilla.com
+      1 localhost

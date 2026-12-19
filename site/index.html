@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>Veil · Nym for BSC</title>
+  <style>
+    body {
+      background: #0b141a;
+      color: #ecf6f5;
+      font: 19px/1.6 system-ui;
+      max-width: 780px;
+      margin: 9vh auto;
+      padding: 24px;
+    }
+    b,
+    a {
+      color: #79ebca;
+    }
+    h1 {
+      font-size: clamp(44px, 7vw, 80px);
+      letter-spacing: -0.05em;
+      line-height: 1.04;
+    }
+    section {
+      padding: 24px;
+      border-radius: 20px;
+      background: #14232c;
+      margin: 40px 0;
+    }
+    strong {
+      font-size: 32px;
+    }
+    a {
+      margin-right: 16px;
+    }
+  </style>
+  <b>◈ VEIL &nbsp; / &nbsp; FIREFOX DESKTOP</b>
+  <h1>Take your wallet RPC<br />through Nym.</h1>
+  <p>
+    Check tBNB and WBNB on BSC Testnet. Disconnect the tunnel and try again.
+    Watch Veil block the request.
+  </p>
+  <a href="veil.zip">Download test build ↓</a
+  ><a href="veil.sha256">SHA-256</a
+  ><a href="ROUTING_REPORT.md">Routing report</a>
+  <section>
+    <strong>60 / 60</strong> successful mixnet reads and gas estimates in one
+    benchmark. Median balance lookup took 602 ms through Nym and 61 ms directly.
+    <a href="evidence/times.txt">Raw timings</a>
+  </section>
+  <h2>Try it on a fresh profile</h2>
+  <p>
+    Unzip the download. Open about:debugging → This Firefox → Load Temporary
+    Add-on → manifest.json. Create a disposable account, connect and refresh.
+    Reinstall after restarting Firefox.
+  </p>
+  <p>
+    Experimental build. Live transfers still need verification. Never use real
+    funds or an existing wallet phrase. Transactions are public. RPC can link
+    queries and the entry gateway sees your connection. Other tabs are
+    unprotected.
+  </p>
+  <a href="README.md">Demo guide</a>
+</html>

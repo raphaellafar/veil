@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><title>Veil · BSC Testnet</title
+  ><link rel="stylesheet" href="style.css" />
+  <body>
+    <header>
+      <b>◈ Veil</b> BSC TESTNET · 97 <button id="lock">Lock</button>
+    </header>
+    <p>
+      Test funds only. Never enter a real recovery phrase. Transfers are public.
+      RPC sees addresses and queries. The gateway sees your connection. Other
+      tabs are outside Veil.
+    </p>
+    <main>
+      <section>
+        <h2>Account</h2>
+        <div id="vault">
+          <input
+            type="password"
+            id="password"
+            placeholder="Local password · 12+ characters"
+            autocomplete="off"
+          /><input
+            type="password"
+            id="phrase"
+            placeholder="Test phrase · leave blank to create"
+            autocomplete="off"
+          /><button id="unlock"></button>
+        </div>
+        <div hidden id="account">
+          <code id="address"></code>
+          <h1 id="balance">— tBNB</h1>
+          <b id="wrapped">— WBNB</b>
+          <p id="time"></p>
+          <button id="refresh">Refresh balances</button>
+          <hr />
+          <select id="asset">
+            <option>tBNB</option>
+            <option>WBNB</option>
+            <option value="Wrap">Wrap tBNB → WBNB</option>
+          </select>
+          <input id="to" placeholder="Recipient · 0x…" /><input
+            id="amount"
+            placeholder="Amount"
+            inputmode="decimal"
+          /><button id="send">Review transfer</button>
+          <p id="receipt"></p>
+          <button id="check" hidden>Check receipt</button>
+        </div>
+      </section>
+      <section>
+        <h2>Nym · <span id="state">Blocked</span></h2>
+        <button id="connect">Connect</button>
+        <button id="cut">Disconnect</button>
+        <p id="exit">Exit IP · Not checked</p>
+        <button id="ip">Check exit IP</button>
+        <p id="count">Blocked attempts · 0</p>
+        <pre id="log"></pre>
+      </section>
+    </main>
+    <footer role="status" id="status">Ready to unlock</footer>
+    <script src="app.js"></script>
+  </body>
+</html>

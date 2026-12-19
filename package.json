@@ -1,0 +1,20 @@
+{
+  "name": "nym-bsc",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@nymproject/mix-fetch": "^3.1.2",
+    "esbuild": "^0.28.2",
+    "ethers": "^6.17.0",
+    "prettier": "^3.10.3"
+  },
+  "overrides": {
+    "ws": "8.23.4"
+  },
+  "scripts": {
+    "build": "node build.js && (cd dist && zip -q -FS ../veil.zip *)",
+    "probe": "PROBE=${ROUNDS:-20} node build.js && (cd probe-dist && zip -q -FS ../probe.zip *) && python3 tests/firefox.py",
+    "test": "node --test tests/*.test.js",
+    "site": "npm run build && cp veil.zip README.md ROUTING_REPORT.md site/ && cp -r evidence src docs site/ && mkdir -p site/tests && cp tests/chain.test.js site/tests/ && (cd site && sha256sum veil.zip > veil.sha256)"
+  }
+}

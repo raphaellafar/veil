@@ -1,0 +1,30 @@
+eth_getBalance Blocked 1
+CSP https://bsc-testnet-rpc.publicnode.com/
+wss://nym-exit.ua20.bhsysmx.st:9001/
+Connect OK 15809
+Exit IP OK 6843
+different IP True
+eth_chainId OK 17194
+eth_invalidMethod Error 664
+trial 0 eth_getBalance
+direct eth_getBalance OK 69
+eth_getBalance OK 514
+trial 0 eth_call
+direct eth_call OK 66
+eth_call OK 476
+trial 0 eth_estimateGas
+direct eth_estimateGas OK 46
+eth_estimateGas OK 291
+Tunnel Blocked 0
+eth_getBalance Blocked 0
+reload-done
+     57 archive.mozilla.org
+    264 content-signature-2.cdn.mozilla.net
+      1 example.com
+    471 firefox-settings-attachments.cdn.mozilla.net
+    297 firefox.settings.services.mozilla.com
+     11 https.nym-exit.ua20.bhsysmx.st
+      4 mozilla-download.fastly-edge.com
+      2 nieistniejacyAdres.pl
+     50 nym-exit.ua20.bhsysmx.st
+    293 validator.nymtech.net
