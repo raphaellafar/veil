@@ -11,7 +11,7 @@
 
 WBNB [0xae13d989dac2f0debff460ac112a837c89baa7cd](https://testnet.bscscan.com/address/0xae13d989dac2f0debff460ac112a837c89baa7cd). External pages use your ordinary connection. Never use real funds or an existing recovery phrase.
 
-Confirmed through Nym on 19 December 2026 — [tBNB](https://testnet.bscscan.com/tx/0x4cfae61d4417c803c23f842fbc1f62f716a3d5909670a8da381e70ad81770edc) · [Wrap](https://testnet.bscscan.com/tx/0x25a6972245cee67249953a89e0e9daa995236ab8583e5253590cb68a2dae29bd) · [WBNB](https://testnet.bscscan.com/tx/0x3818befd94f2e22f40be87f0da0d6d73dc9d7b311d7eb0b1d6910940604238bc)
+Confirmed through Nym on 19 December 2026 - [tBNB](https://testnet.bscscan.com/tx/0x4cfae61d4417c803c23f842fbc1f62f716a3d5909670a8da381e70ad81770edc) · [Wrap](https://testnet.bscscan.com/tx/0x25a6972245cee67249953a89e0e9daa995236ab8583e5253590cb68a2dae29bd) · [WBNB](https://testnet.bscscan.com/tx/0x3818befd94f2e22f40be87f0da0d6d73dc9d7b311d7eb0b1d6910940604238bc)
 
 ## Reproduce
 

@@ -2,7 +2,7 @@
 
 **Specyfikacja konkursowa v1.0 · 19 grudnia 2026 · BNB Privacy Hackathon**
 
-Kategoria [Nym — Network Privacy for Wallets, Apps and Agents](https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon). Termin zgłoszeń według harmonogramu HackQuest przypada 15 stycznia 2027 r. Przed wysłaniem sprawdzić godzinę i strefę czasową w formularzu.
+Kategoria [Nym - Network Privacy for Wallets, Apps and Agents](https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon). Termin zgłoszeń według harmonogramu HackQuest przypada 15 stycznia 2027 r. Przed wysłaniem sprawdzić godzinę i strefę czasową w formularzu.
 
 ## 1. Co jury ma móc sprawdzić
 
@@ -38,7 +38,7 @@ Przed pracą nad interfejsem sprawdzić minimalne rozszerzenie na czystym profil
 5. Zablokować bezpośredni dostęp do docelowego RPC w polityce rozszerzenia. Wykazać, że przez Nym zapytanie nadal działa, a bezpośrednia próba z kontrolowanego testu zostaje zatrzymana.
 6. Odłączyć transport, odświeżyć kartę i powtórzyć próbę przed ponownym zestawieniem tunelu. Nie wolno wysłać zapytania bezpośrednio.
 
-**Warunek kontynuacji** — wszystkie sześć kroków działa w zainstalowanym dodatku. Jeżeli SDK wymaga niedozwolonego sposobu uruchomienia procesu roboczego, najpierw sprawdzić wariant z lokalnie spakowanym skryptem zgodnym z daną wersją SDK. Nie rozluźniać globalnie CSP. Działanie na zwykłej stronie nie potwierdza zgodności z rozszerzeniem.
+**Warunek kontynuacji** - wszystkie sześć kroków działa w zainstalowanym dodatku. Jeżeli SDK wymaga niedozwolonego sposobu uruchomienia procesu roboczego, najpierw sprawdzić wariant z lokalnie spakowanym skryptem zgodnym z daną wersją SDK. Nie rozluźniać globalnie CSP. Działanie na zwykłej stronie nie potwierdza zgodności z rozszerzeniem.
 
 ## 4. Zakres obowiązkowy dla zespołu
 
@@ -91,10 +91,10 @@ Wewnętrzny cel to 20 prób na wariant dla każdej operacji. Używać tego sameg
 
 | Operacja | Bez Nym, mediana / p95 w ms | Nym, mediana / p95 w ms | Udane / wszystkie dla obu tras |
 |---|---|---|---|
-| Saldo BNB przez eth_getBalance | — | — | — |
-| Saldo BEP-20 przez eth_call z balanceOf | — | — | — |
-| Oszacowanie opłaty przez eth_estimateGas | — | — | — |
-| Odczyt potwierdzenia przez eth_getTransactionReceipt | — | — | — |
+| Saldo BNB przez eth_getBalance | - | - | - |
+| Saldo BEP-20 przez eth_call z balanceOf | - | - | - |
+| Oszacowanie opłaty przez eth_estimateGas | - | - | - |
+| Odczyt potwierdzenia przez eth_getTransactionReceipt | - | - | - |
 
 Dołączyć surowe czasy bez sekretów, wersje oprogramowania, datę, nazwę sieci i instrukcję odtworzenia. Wyjaśnić zauważalne opóźnienia i pokazać użytkownikowi postęp oczekiwania.
 
@@ -118,11 +118,11 @@ Blokadą wydania jest niewyjaśnione połączenie bezpośrednie dodatku, ujawnie
 
 Proponowana długość filmu wynosi około trzech minut. To decyzja redakcyjna.
 
-1. **0:00–0:25** — pokazać problem ujawniania IP operatorowi RPC i krótko wyjaśnić, co wciąż widać publicznie.
-2. **0:25–0:55** — otworzyć rozszerzenie w Firefoksie, pokazać zestawienie tunelu i porównanie IP z narzędzia kontrolnego.
-3. **0:55–1:45** — sprawdzić saldo, wysłać token BEP-20, pokazać opłatę w BNB, potwierdzenie i zmianę salda. Przy montażu oznaczyć skrócony czas oczekiwania.
-4. **1:45–2:25** — odciąć wyłącznie Nym i ponowić odczyt. Pokazać blokadę oraz niezależny zapis ruchu. Przywrócić Nym i powtórzyć odczyt z sukcesem.
-5. **2:25–3:00** — pokazać wyniki pomiarów, wykaz wyjątków i miejsce w repozytorium, z którego juror odtworzy test.
+1. **0:00–0:25** - pokazać problem ujawniania IP operatorowi RPC i krótko wyjaśnić, co wciąż widać publicznie.
+2. **0:25–0:55** - otworzyć rozszerzenie w Firefoksie, pokazać zestawienie tunelu i porównanie IP z narzędzia kontrolnego.
+3. **0:55–1:45** - sprawdzić saldo, wysłać token BEP-20, pokazać opłatę w BNB, potwierdzenie i zmianę salda. Przy montażu oznaczyć skrócony czas oczekiwania.
+4. **1:45–2:25** - odciąć wyłącznie Nym i ponowić odczyt. Pokazać blokadę oraz niezależny zapis ruchu. Przywrócić Nym i powtórzyć odczyt z sukcesem.
+5. **2:25–3:00** - pokazać wyniki pomiarów, wykaz wyjątków i miejsce w repozytorium, z którego juror odtworzy test.
 
 ## 8. Pakiet zgłoszeniowy
 
@@ -142,18 +142,18 @@ Proponowana długość filmu wynosi około trzech minut. To decyzja redakcyjna.
 
 ## 9. Kolejność prac i ograniczenie zakresu
 
-1. **Do 22 grudnia** — potwierdzić działanie SDK, CSP i blokady bezpośredniego RPC w Firefoksie. Zacząć inwentaryzację ruchu.
-2. **Do 30 grudnia** — zakończyć pierwszy przelew BNB przez Nym, obsługę konta i kontrolę statusu.
-3. **Do 5 stycznia** — domknąć transfer BEP-20, obsługę błędów, panel diagnostyczny i test odcięcia Nym.
-4. **Do 10 stycznia** — wykonać niezależne pomiary i opracować raport. Zamrozić zakres funkcjonalny.
-5. **Do 14 stycznia** — powtórzyć instalację na czystym profilu, nagrać film, przygotować stronę i wysłać zgłoszenie z zapasem czasu.
+1. **Do 22 grudnia** - potwierdzić działanie SDK, CSP i blokady bezpośredniego RPC w Firefoksie. Zacząć inwentaryzację ruchu.
+2. **Do 30 grudnia** - zakończyć pierwszy przelew BNB przez Nym, obsługę konta i kontrolę statusu.
+3. **Do 5 stycznia** - domknąć transfer BEP-20, obsługę błędów, panel diagnostyczny i test odcięcia Nym.
+4. **Do 10 stycznia** - wykonać niezależne pomiary i opracować raport. Zamrozić zakres funkcjonalny.
+5. **Do 14 stycznia** - powtórzyć instalację na czystym profilu, nagrać film, przygotować stronę i wysłać zgłoszenie z zapasem czasu.
 
 W razie opóźnień pominąć rozbudowaną historię, obsługę wielu kont, kursy, integrację z zewnętrznymi dApps i dodatkowe sieci. Zachować kompletny przepływ transakcji, pomiar trzech operacji, demonstrację awarii i wszystkie dowody wymagane przez Nym. Wersja konkursowa pozostaje samodzielnym dodatkiem do Firefoksa.
 
 ## Źródła
 
-- [HackQuest — BNB Privacy Hackathon](https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon) — wymagania zgłoszenia, harmonogram i sekcja Nym.
-- [Nym — planowanie integracji](https://nym.com/docs/developers/integrating) — klasyfikacja ruchu i procedura weryfikacji.
-- [Nym — routing w przeglądarce](https://nym.com/docs/developers/browser-routing) — ograniczenia kontroli połączeń, CSP, inicjalizacja i porównanie IP.
-- [Nym — mix-fetch](https://nym.com/docs/developers/mix-fetch) — obsługa żądań HTTP przez mixnet.
-- [Mozilla — tymczasowa instalacja rozszerzenia](https://extensionworkshop.com/documentation/develop/temporary-installation-in-firefox/) — instrukcja dla osoby oceniającej.
+- [HackQuest - BNB Privacy Hackathon](https://www.hackquest.io/hackathons/BNB-Privacy-Hackathon) - wymagania zgłoszenia, harmonogram i sekcja Nym.
+- [Nym - planowanie integracji](https://nym.com/docs/developers/integrating) - klasyfikacja ruchu i procedura weryfikacji.
+- [Nym - routing w przeglądarce](https://nym.com/docs/developers/browser-routing) - ograniczenia kontroli połączeń, CSP, inicjalizacja i porównanie IP.
+- [Nym - mix-fetch](https://nym.com/docs/developers/mix-fetch) - obsługa żądań HTTP przez mixnet.
+- [Mozilla - tymczasowa instalacja rozszerzenia](https://extensionworkshop.com/documentation/develop/temporary-installation-in-firefox/) - instrukcja dla osoby oceniającej.

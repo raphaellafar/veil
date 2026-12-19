@@ -57,7 +57,7 @@ const t = transport((name, result, ms) => {
   outcome.textContent = result;
   row.append(
     method,
-    result === "Blocked" ? "—" : ms.toLocaleString() + " ms",
+    result === "Blocked" ? "-" : ms.toLocaleString() + " ms",
     outcome,
   );
   $("log").prepend(row);

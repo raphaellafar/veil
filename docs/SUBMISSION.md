@@ -1,11 +1,11 @@
 # Veil · BNB Privacy Hackathon
 
-**Track** — Nym, Network Privacy for Wallets, Apps and Agents
+**Track** - Nym, Network Privacy for Wallets, Apps and Agents
 
-**Product** — [Veil](https://raphaellafar.github.io/veil/)
-**Code** — [GitHub](https://github.com/raphaellafar/veil)
-**Demo** — [Captioned video](https://raphaellafar.github.io/veil/#demo)
-**Evidence** — [Routing report](https://github.com/raphaellafar/veil/blob/main/ROUTING_REPORT.md)
+**Product** - [Veil](https://raphaellafar.github.io/veil/)
+**Code** - [GitHub](https://github.com/raphaellafar/veil)
+**Demo** - [Captioned video](https://raphaellafar.github.io/veil/#demo)
+**Evidence** - [Routing report](https://github.com/raphaellafar/veil/blob/main/ROUTING_REPORT.md)
 
 ## Short description
 
